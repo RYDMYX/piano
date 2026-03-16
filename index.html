@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cloudflare Hosting Test</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:white;
+}
+
+header{
+    text-align:center;
+    padding:60px 20px;
+    font-size:40px;
+    font-weight:bold;
+    letter-spacing:3px;
+}
+
+.sub{
+    font-size:18px;
+    opacity:0.8;
+}
+
+.container{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+    gap:20px;
+    padding:40px;
+}
+
+.card{
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(6px);
+    border-radius:12px;
+    padding:20px;
+    transition:0.3s;
+    box-shadow:0 0 15px rgba(0,0,0,0.4);
+}
+
+.card:hover{
+    transform:scale(1.05);
+    background:rgba(255,255,255,0.2);
+}
+
+.big-image{
+    width:100%;
+    height:120px;
+    background:linear-gradient(45deg,#ff512f,#dd2476);
+    border-radius:8px;
+    margin-bottom:10px;
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    opacity:0.6;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+CLOUDFLARE HOSTING TEST
+<div class="sub">Heavy HTML Rendering Test</div>
+</header>
+
+<div class="container" id="container"></div>
+
+<footer>
+If you see this page online, Cloudflare Pages deployment worked.
+</footer>
+
+<script>
+
+const container = document.getElementById("container");
+
+/* generate many elements to make page heavy */
+
+for(let i=1;i<=800;i++){
+
+let card = document.createElement("div");
+card.className="card";
+
+card.innerHTML=`
+<div class="big-image"></div>
+<h3>Card ${i}</h3>
+<p>
+This is a dynamically generated card used for testing heavy page rendering,
+scroll performance, and hosting reliability.
+</p>
+`;
+
+container.appendChild(card);
+
+}
+
+</script>
+
+</body>
+</html>
